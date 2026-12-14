@@ -6,7 +6,7 @@
   <link href="https://jpwdkblog.github.io/blog/atom.xml" rel="self"/>
   
   <link href="https://jpwdkblog.github.io/blog/"/>
-  <updated>2026-08-31T04:59:22.562Z</updated>
+  <updated>2026-08-31T04:59:22.000Z</updated>
   <id>https://jpwdkblog.github.io/blog/</id>
   
   <author>
@@ -21,7 +21,7 @@
     <link href="https://jpwdkblog.github.io/blog/2026/08/31/w11_26h1_arm64_extescape_output_buffer_issue/"/>
     <id>https://jpwdkblog.github.io/blog/2026/08/31/w11_26h1_arm64_extescape_output_buffer_issue/</id>
     <published>2026-08-30T15:00:00.000Z</published>
-    <updated>2026-08-31T04:59:22.562Z</updated>
+    <updated>2026-08-31T04:59:22.000Z</updated>
     
     
     <summary type="html">&lt;p&gt;この記事では、Windows 11 26H1 の ARM64 環境において、x86、x64、または ARM64EC アプリケーションから v3 プリンター ドライバーの &lt;code&gt;ExtEscape&lt;/code&gt; を呼び出した際、出力バッファを使用する呼び出しがエラーとなり、印刷に失敗する場合がある問題について説明します。&lt;/p&gt;</summary>

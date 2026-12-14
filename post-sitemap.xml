@@ -9,23 +9,7 @@
 
     <url>
         <loc>https://jpwdkblog.github.io/blog/2026/08/31/w11_26h1_arm64_extescape_output_buffer_issue/</loc>
-        <lastmod>2026-08-31T04:59:22.562Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/07/10/howto-troubleshoot-hlk-test-fail/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2020/01/01/aobut-jpwdkblog/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
+        <lastmod>2026-08-31T04:59:22.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
 
@@ -48,7 +32,15 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2022/09/20/printer-devmode-issue/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2023/06/05/printer-CPrintDialog-issue/</loc>
+        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2020/01/01/aobut-jpwdkblog/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -72,7 +64,15 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2023/06/05/printer-CPrintDialog-issue/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2025/07/10/howto-troubleshoot-hlk-test-fail/</loc>
+        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2022/09/20/printer-devmode-issue/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -88,7 +88,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2024/08/15/psa-z-order-issue/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2024/08/23/psa-default-value-issue/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -104,7 +104,15 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2024/08/23/psa-default-value-issue/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2024/08/15/psa-z-order-issue/</loc>
+        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2025/10/01/umdf_remote_debug_part2/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -121,14 +129,6 @@
 
     <url>
         <loc>https://jpwdkblog.github.io/blog/2026/01/09/virtualprinter-z-order-issue/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/10/01/umdf_remote_debug_part2/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -168,7 +168,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2020/08/11/winpe-reference-websites/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2021/12/28/win11-usbscan-issue/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -184,7 +184,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2021/12/28/win11-usbscan-issue/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2020/08/11/winpe-reference-websites/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
