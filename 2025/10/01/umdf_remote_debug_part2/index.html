@@ -158,13 +158,13 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。</p>
+      <p>この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h3 id="事前準備"><a href="#事前準備" class="headerlink" title="事前準備"></a>事前準備</h3><p>以下のパート 1 が完了していること。<br>  <a href="https://jpwdkblog.github.io/blog/2025/09/30/umdf_remote_debug_part1/">Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 1 - ドライバーのビルドとインストール)</a><br><br></p>
-<h3 id="デバッガーの接続"><a href="#デバッガーの接続" class="headerlink" title="デバッガーの接続"></a>デバッガーの接続</h3><p>次の手順を実施して、開発環境の PC から ターゲット PC 上のプロセスに対して、デバッガーをアタッチして、デバッグ可能な状態にします。  </p>
+<h3 id="事前準備" data-numbered-heading><a href="#事前準備" class="headerlink" title="事前準備"></a><span class="heading-number">1.</span> 事前準備</h3><p>以下のパート 1 が完了していること。<br>  <a href="https://jpwdkblog.github.io/blog/2025/09/30/umdf_remote_debug_part1/">Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 1 - ドライバーのビルドとインストール)</a><br><br></p>
+<h3 id="デバッガーの接続" data-numbered-heading><a href="#デバッガーの接続" class="headerlink" title="デバッガーの接続"></a><span class="heading-number">2.</span> デバッガーの接続</h3><p>次の手順を実施して、開発環境の PC から ターゲット PC 上のプロセスに対して、デバッガーをアタッチして、デバッグ可能な状態にします。  </p>
 <ol>
 <li><p>ターゲット PC 上にインストールした Remote Tools for Visual Studio の Remote Debugger を <strong>[管理者として実行]</strong> で起動します。初回起動の場合、ファイアウォールの設定が表示されますが、すべて既定の状態で起動します。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/launchremotedebugger.png" width="30%" align="left" border="1"><br clear="left">  </p>
 </li>
@@ -214,7 +214,7 @@
 <br>  
 <br>  
 
-<h3 id="ソースコード-レベル-デバッグの実施"><a href="#ソースコード-レベル-デバッグの実施" class="headerlink" title="ソースコード レベル デバッグの実施"></a>ソースコード レベル デバッグの実施</h3><p>現在、ドライバー <em>wdfsimpleum.dll</em> はロードされているだけの状況であり、初期化処理以外は、この段階では特に処理を実行していません。そのためドライバーを呼び出すアプリケーションを実行して、ドライバー コードを実行します。<br>次の手順で、ドライバー コードが実行されたタイミングをデバッガーで捕捉します。  </p>
+<h3 id="ソースコード-レベル-デバッグの実施" data-numbered-heading><a href="#ソースコード-レベル-デバッグの実施" class="headerlink" title="ソースコード レベル デバッグの実施"></a><span class="heading-number">3.</span> ソースコード レベル デバッグの実施</h3><p>現在、ドライバー <em>wdfsimpleum.dll</em> はロードされているだけの状況であり、初期化処理以外は、この段階では特に処理を実行していません。そのためドライバーを呼び出すアプリケーションを実行して、ドライバー コードを実行します。<br>次の手順で、ドライバー コードが実行されたタイミングをデバッガーで捕捉します。  </p>
 <ol>
 <li><p>ドライバーに対して <code>ReadFile</code> と <code>DeviceIoControl</code> を呼び出すアプリケーション <em>toast.exe</em> がサンプルには用意されているため、そのアプリケーションを利用します。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/toastapp.png" width="30%" align="left" border="1"><br clear="left">   </p>
 <p>以下はドライバーの ReadFile を呼び出しているコード部分の抜粋です。</p>
@@ -235,7 +235,7 @@
 <li><p>ターゲット PC の <em>toast.exe</em> を実行したコンソール画面に戻り、’q’ キー以外の任意のキーを押下します。すると、開発環境の Visual Studio 側で <code>ToasterEvtIoRead</code> 関数でブレークインして、実行が停止します。<br>そして、デバッグしたいコードまで F10 キーなどを押下することでステップ実行することができます。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/breakin.png" width="50%" align="left" border="1"><br clear="left"></p>
 </li>
 </ol>
-<h3 id="まとめ"><a href="#まとめ" class="headerlink" title="まとめ"></a>まとめ</h3><p>以上、パート 2 ではリモートデバッガーを接続して、任意のタイミングで実行されるコードのデバッグを行えることまでを確認しました。  </p>
+<h3 id="まとめ" data-numbered-heading><a href="#まとめ" class="headerlink" title="まとめ"></a><span class="heading-number">4.</span> まとめ</h3><p>以上、パート 2 ではリモートデバッガーを接続して、任意のタイミングで実行されるコードのデバッグを行えることまでを確認しました。  </p>
 <p>次回の記事では、任意のタイミングではなく UMDF ドライバーの <code>DriverEntry</code> や <code>EvtDriverDeviceAdd</code> ルーチンといった初期化処理におけるリモート デバッグについて説明します。</p>
 <hr>
 <p><code>変更履歴</code><br><code>2025/10/01 created by riwaida</code></p>

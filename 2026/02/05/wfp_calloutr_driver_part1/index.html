@@ -147,12 +147,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、Windows Filtering Platform (WFP) のカーネルコールアウトドライバー実装に初めて取り組む開発者向けに、理解すべき土台と構造を “迷わず” 把握できるよう整理します。単なる API 羅列ではなく、なぜその設計が必要なのか／実装者はどの位置に立つのかをクリアにすることを目的としています。</p>
+      <p>この記事では、Windows Filtering Platform (WFP) のカーネルコールアウトドライバー実装に初めて取り組む開発者向けに、理解すべき土台と構造を “迷わず” 把握できるよう整理します。単なる API 羅列ではなく、なぜその設計が必要なのか／実装者はどの位置に立つのかをクリアにすることを目的としています。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="1-WFP-は何を提供する仕組みなのか"><a href="#1-WFP-は何を提供する仕組みなのか" class="headerlink" title="1. WFP は何を提供する仕組みなのか"></a>1. WFP は何を提供する仕組みなのか</h2><p>WFP は Windows ネットワークスタックに対する 統一的なフィルタリング基盤です。旧来の <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/previous-versions/windows/hardware/network/ff565094(v=vs.85)">TDI</a> や <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/win32/winsock/layered-protocols-and-protocol-chains-2">LSP</a>、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/introduction-to-ndis-filter-drivers">NDIS フィルター ドライバー</a>といった複数のレイヤーで分断された仕組みを置き換え、以下を単一の機能で扱えるようにしています。   </p>
+<h2 id="1-WFP-は何を提供する仕組みなのか" data-numbered-heading><a href="#1-WFP-は何を提供する仕組みなのか" class="headerlink" title="1. WFP は何を提供する仕組みなのか"></a><span class="heading-number">1.</span> WFP は何を提供する仕組みなのか</h2><p>WFP は Windows ネットワークスタックに対する 統一的なフィルタリング基盤です。旧来の <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/previous-versions/windows/hardware/network/ff565094(v=vs.85)">TDI</a> や <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/win32/winsock/layered-protocols-and-protocol-chains-2">LSP</a>、<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/network/introduction-to-ndis-filter-drivers">NDIS フィルター ドライバー</a>といった複数のレイヤーで分断された仕組みを置き換え、以下を単一の機能で扱えるようにしています。   </p>
 <ul>
 <li>パケット単位／ストリーム単位での検査・変更  </li>
 <li>IPv4 &#x2F; IPv6 双方のサポート  </li>
@@ -166,7 +166,7 @@
 <br>  
 <br>  
   
-<h2 id="2-WFP-のアーキテクチャを-“位置関係”-で理解する"><a href="#2-WFP-のアーキテクチャを-“位置関係”-で理解する" class="headerlink" title="2. WFP のアーキテクチャを “位置関係” で理解する"></a>2. WFP のアーキテクチャを “位置関係” で理解する</h2><p>WFP の中心には BFE (Base Filtering Engine) があり、ユーザーモードとカーネルモード双方に分類エンジンを持ちます。</p>
+<h2 id="2-WFP-のアーキテクチャを-“位置関係”-で理解する" data-numbered-heading><a href="#2-WFP-のアーキテクチャを-“位置関係”-で理解する" class="headerlink" title="2. WFP のアーキテクチャを “位置関係” で理解する"></a><span class="heading-number">2.</span> WFP のアーキテクチャを “位置関係” で理解する</h2><p>WFP の中心には BFE (Base Filtering Engine) があり、ユーザーモードとカーネルモード双方に分類エンジンを持ちます。</p>
 <ul>
 <li>ユーザーモード フィルター エンジン：RPC、IPsec などを担当（約10レイヤー）  </li>
 <li>カーネルモード フィルター エンジン：TCP&#x2F;IP スタックのネットワーク／トランスポート層（約50レイヤー）<br>👉 各レイヤーの一覧はこちら <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/win32/fwp/management-filtering-layer-identifiers-">Filtering Layer Identifiers &#x2F; Fwpmu.h</a><br></li>
@@ -185,13 +185,13 @@
 <br>  
 <br>  
   
-<h2 id="3-FWPM（管理）と-FWPS（実行）の違いを最初に押さえる"><a href="#3-FWPM（管理）と-FWPS（実行）の違いを最初に押さえる" class="headerlink" title="3. FWPM（管理）と FWPS（実行）の違いを最初に押さえる"></a>3. FWPM（管理）と FWPS（実行）の違いを最初に押さえる</h2><p>WFP では 管理プレーン（FWPM） と 実行プレーン（FWPS） の API が明確に分離されています。以下は、具体的な API 例です。</p>
-<h3 id="Fwpm（管理プレーン：ユーザーモード）"><a href="#Fwpm（管理プレーン：ユーザーモード）" class="headerlink" title="Fwpm（管理プレーン：ユーザーモード）"></a><em>Fwpm</em>（管理プレーン：ユーザーモード）</h3><p>ユーザーモードサービスが 「WFP の設定を登録する側」 を担当します。  </p>
-<h4 id="役割"><a href="#役割" class="headerlink" title="役割"></a>役割</h4><ul>
+<h2 id="3-FWPM（管理）と-FWPS（実行）の違いを最初に押さえる" data-numbered-heading><a href="#3-FWPM（管理）と-FWPS（実行）の違いを最初に押さえる" class="headerlink" title="3. FWPM（管理）と FWPS（実行）の違いを最初に押さえる"></a><span class="heading-number">3.</span> FWPM（管理）と FWPS（実行）の違いを最初に押さえる</h2><p>WFP では 管理プレーン（FWPM） と 実行プレーン（FWPS） の API が明確に分離されています。以下は、具体的な API 例です。</p>
+<h3 id="Fwpm（管理プレーン：ユーザーモード）" data-numbered-heading><a href="#Fwpm（管理プレーン：ユーザーモード）" class="headerlink" title="Fwpm（管理プレーン：ユーザーモード）"></a><span class="heading-number">3.1</span> <em>Fwpm</em>（管理プレーン：ユーザーモード）</h3><p>ユーザーモードサービスが 「WFP の設定を登録する側」 を担当します。  </p>
+<h4 id="役割" data-numbered-heading><a href="#役割" class="headerlink" title="役割"></a><span class="heading-number">3.1.1</span> 役割</h4><ul>
 <li>エンジンのオープン、サブレイヤー追加、フィルター追加の削除 </li>
 <li>トランザクション（Begin &#x2F; Commit &#x2F; Abort）</li>
 </ul>
-<h4 id="代表的な関数一覧"><a href="#代表的な関数一覧" class="headerlink" title="代表的な関数一覧"></a>代表的な関数一覧</h4><table>
+<h4 id="代表的な関数一覧" data-numbered-heading><a href="#代表的な関数一覧" class="headerlink" title="代表的な関数一覧"></a><span class="heading-number">3.1.2</span> 代表的な関数一覧</h4><table>
 <thead>
 <tr>
 <th>関数名</th>
@@ -223,14 +223,14 @@
 <td>フィルター操作のトランザクション制御</td>
 </tr>
 </tbody></table>
-<h3 id="Fwps（実行プレーン：カーネルモード）"><a href="#Fwps（実行プレーン：カーネルモード）" class="headerlink" title="Fwps（実行プレーン：カーネルモード）"></a><em>Fwps</em>（実行プレーン：カーネルモード）</h3><p>カーネルドライバー（コールアウトドライバー）が 「実際の分類処理に参加する側」 を担当します。  </p>
-<h4 id="役割-1"><a href="#役割-1" class="headerlink" title="役割"></a>役割</h4><ul>
+<h3 id="Fwps（実行プレーン：カーネルモード）" data-numbered-heading><a href="#Fwps（実行プレーン：カーネルモード）" class="headerlink" title="Fwps（実行プレーン：カーネルモード）"></a><span class="heading-number">3.2</span> <em>Fwps</em>（実行プレーン：カーネルモード）</h3><p>カーネルドライバー（コールアウトドライバー）が 「実際の分類処理に参加する側」 を担当します。  </p>
+<h4 id="役割-1" data-numbered-heading><a href="#役割-1" class="headerlink" title="役割"></a><span class="heading-number">3.2.1</span> 役割</h4><ul>
 <li><em>classifyFn</em> によるパケット分類、<em>notifyFn</em> による通知の受け取り、<em>flowDeleteFn</em> でのデータフローの停止時の処理</li>
 <li>ストリーム／パケットのクローン・変更・再注入</li>
 <li>メタデータ参照</li>
 <li>コールアウト登録／解除</li>
 </ul>
-<h4 id="代表的な関数一覧-1"><a href="#代表的な関数一覧-1" class="headerlink" title="代表的な関数一覧"></a>代表的な関数一覧</h4><table>
+<h4 id="代表的な関数一覧-1" data-numbered-heading><a href="#代表的な関数一覧-1" class="headerlink" title="代表的な関数一覧"></a><span class="heading-number">3.2.2</span> 代表的な関数一覧</h4><table>
 <thead>
 <tr>
 <th>関数名</th>
@@ -266,7 +266,7 @@
 <br>  
 <br>  
   
-<h2 id="4-Callout-Driver-の構造（最小イメージ）"><a href="#4-Callout-Driver-の構造（最小イメージ）" class="headerlink" title="4. Callout Driver の構造（最小イメージ）"></a>4. Callout Driver の構造（最小イメージ）</h2><p>カーネルコールアウトドライバーは、次のような実装を行います。ユーザーモード サービスによる管理を行うドライバーの場合は <code>Fwpm**</code> は通常は呼び出しません。</p>
+<h2 id="4-Callout-Driver-の構造（最小イメージ）" data-numbered-heading><a href="#4-Callout-Driver-の構造（最小イメージ）" class="headerlink" title="4. Callout Driver の構造（最小イメージ）"></a><span class="heading-number">4.</span> Callout Driver の構造（最小イメージ）</h2><p>カーネルコールアウトドライバーは、次のような実装を行います。ユーザーモード サービスによる管理を行うドライバーの場合は <code>Fwpm**</code> は通常は呼び出しません。</p>
 <ol>
 <li><code>DriverEntry</code> <ul>
 <li><code>FwpsCalloutRegister</code> によりコールアウトを登録</li>
@@ -297,7 +297,7 @@
 <br>  
 <br>  
   
-<h2 id="5-コールアウト処理の選択"><a href="#5-コールアウト処理の選択" class="headerlink" title="5. コールアウト処理の選択"></a>5. コールアウト処理の選択</h2><p>WFP のコールアウトは大きく3分類に分けられます。</p>
+<h2 id="5-コールアウト処理の選択" data-numbered-heading><a href="#5-コールアウト処理の選択" class="headerlink" title="5. コールアウト処理の選択"></a><span class="heading-number">5.</span> コールアウト処理の選択</h2><p>WFP のコールアウトは大きく3分類に分けられます。</p>
 <ul>
 <li>Inline Inspection：トラフィックを変更せず観察だけを <em>classifyFn</em> 内で行う（action &#x3D; CONTINUE）</li>
 <li>Inline Modification：クローン → 加工 → パケットの再注入を <em>classifyFn</em> の中で実施</li>
@@ -339,7 +339,7 @@
 <br>  
 <br>  
 
-<h2 id="6-フィルター設定の-“落とし穴”-について"><a href="#6-フィルター設定の-“落とし穴”-について" class="headerlink" title="6. フィルター設定の “落とし穴” について"></a>6. フィルター設定の “落とし穴” について</h2><p>初めにつまづきやすいポイントとしては、コールアウト側の実装ではなく フィルター側の設定ミスです。  </p>
+<h2 id="6-フィルター設定の-“落とし穴”-について" data-numbered-heading><a href="#6-フィルター設定の-“落とし穴”-について" class="headerlink" title="6. フィルター設定の “落とし穴” について"></a><span class="heading-number">6.</span> フィルター設定の “落とし穴” について</h2><p>初めにつまづきやすいポイントとしては、コールアウト側の実装ではなく フィルター側の設定ミスです。  </p>
 <ul>
 <li>フィルターの条件を詰め込み過ぎて分類遅延が発生</li>
 <li>Weight や Sublayer の整合が取れず、期待より前に別のフィルターが介入</li>
@@ -352,14 +352,14 @@
 <br>  
 
 
-<h2 id="7-まとめ"><a href="#7-まとめ" class="headerlink" title="7. まとめ"></a>7. まとめ</h2><p>今回（第1回）では、WFP のコールアウト ドライバー実装に必要な基礎的な内容について整理しました。  </p>
-<h4 id="✔-今回のポイント"><a href="#✔-今回のポイント" class="headerlink" title="✔ 今回のポイント"></a>✔ 今回のポイント</h4><ul>
+<h2 id="7-まとめ" data-numbered-heading><a href="#7-まとめ" class="headerlink" title="7. まとめ"></a><span class="heading-number">7.</span> まとめ</h2><p>今回（第1回）では、WFP のコールアウト ドライバー実装に必要な基礎的な内容について整理しました。  </p>
+<h4 id="✔-今回のポイント" data-numbered-heading><a href="#✔-今回のポイント" class="headerlink" title="✔ 今回のポイント"></a><span class="heading-number">7.0.1</span> ✔ 今回のポイント</h4><ul>
 <li>WFP の全体像（BFE &#x2F; ユーザーモード &#x2F; カーネルモード）</li>
 <li>FWPM（管理）と FWPS（実行）の違い</li>
 <li>コールアウト処理の種類と選び方</li>
 <li>ALE レイヤーの流れと注意点（connect &#x2F; bind &#x2F; accept の扱い）<br>WFP では分かりにくい点が多いですが、これらを押さえることでサンプルコードへの理解、実際にドライバーの作成・デバッグの役に立つものと思います。</li>
 </ul>
-<h4 id="次回（第2回）予告"><a href="#次回（第2回）予告" class="headerlink" title="次回（第2回）予告"></a>次回（第2回）予告</h4><p>第2回のテーマ（予定）：実装編 基礎から実用へ  </p>
+<h4 id="次回（第2回）予告" data-numbered-heading><a href="#次回（第2回）予告" class="headerlink" title="次回（第2回）予告"></a><span class="heading-number">7.0.2</span> 次回（第2回）予告</h4><p>第2回のテーマ（予定）：実装編 基礎から実用へ  </p>
 <ul>
 <li>コールアウトドライバーの最小コード（DriverEntry &#x2F; classifyFn）</li>
 <li>ユーザーモードサービスによるサブレイヤー・フィルター登録</li>

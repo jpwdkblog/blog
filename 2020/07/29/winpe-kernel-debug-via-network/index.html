@@ -148,7 +148,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Windows PE でのネットワーク経由のカーネルデバッガ接続方法についてご紹介します。</p>
+      <p>Windows PE でのネットワーク経由のカーネルデバッガ接続方法についてご紹介します。</p>
 <span id="more"></span>
 <br>
 
@@ -163,7 +163,7 @@
 </ul>
 <p>それでは、具体的な手順を紹介します。</p>
 <hr>
-<h3 id="前提"><a href="#前提" class="headerlink" title="前提"></a>前提</h3><p>今回は、Windows PE のイメージ作成を行う環境と、カーネルデバッガを起動するホスト PC は同じ PC とします。そして、その PC の Hyper-V 仮想マシン (UEFI を使うため第二世代、セキュアブートは OFF) を、ターゲット PC として、Windows PE の ISO を読ませるようにします。  </p>
+<h3 id="前提" data-numbered-heading><a href="#前提" class="headerlink" title="前提"></a><span class="heading-number">1.</span> 前提</h3><p>今回は、Windows PE のイメージ作成を行う環境と、カーネルデバッガを起動するホスト PC は同じ PC とします。そして、その PC の Hyper-V 仮想マシン (UEFI を使うため第二世代、セキュアブートは OFF) を、ターゲット PC として、Windows PE の ISO を読ませるようにします。  </p>
 <p>ホスト PC には、以下のリンクから、Windows ADK for Windows 10 バージョン 1903 と、ADK 用の Windows PE アドオンをインストールしています。  </p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/windows-hardware/get-started/adk-install">Windows ADK のダウンロードとインストール</a></p>
@@ -174,7 +174,7 @@
 </li>
 </ul>
 <hr>
-<h3 id="手順"><a href="#手順" class="headerlink" title="手順"></a>手順</h3><p>(1) [スタート] -&gt; [Windows Kits] -&gt; [展開およびイメージング ツール環境] を管理者権限で起動します。</p>
+<h3 id="手順" data-numbered-heading><a href="#手順" class="headerlink" title="手順"></a><span class="heading-number">2.</span> 手順</h3><p>(1) [スタート] -&gt; [Windows Kits] -&gt; [展開およびイメージング ツール環境] を管理者権限で起動します。</p>
 <p>(2) copype.exe で、例として D:\WinPE_amd64 に作業用ディレクトリを作成します。<br>(D ドライブの使用は例であり、任意の場所で問題ありません。また、すでに D:\WinPE_amd64 が存在する場合は、コマンドがエラーとなるため、事前に削除しておきます。)</p>
 <figure class="highlight console"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">&gt; </span><span class="language-bash">copype amd64 d:\WinPE_amd64</span></span><br></pre></td></tr></table></figure>
 

@@ -154,16 +154,16 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。</p>
+      <p>この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h3 id="事前準備"><a href="#事前準備" class="headerlink" title="事前準備"></a>事前準備</h3><p>以下のパート 1, 2 が完了していること。<br>  <a href="https://jpwdkblog.github.io/blog/2025/09/30/umdf_remote_debug_part1/">Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 1 - ドライバーのビルドとインストール)</a><br>  <a href="https://jpwdkblog.github.io/blog/2025/10/01/umdf_remote_debug_part2/">Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 2 - デバッガーの接続とデバッグ)</a>  </p>
+<h3 id="事前準備" data-numbered-heading><a href="#事前準備" class="headerlink" title="事前準備"></a><span class="heading-number">1.</span> 事前準備</h3><p>以下のパート 1, 2 が完了していること。<br>  <a href="https://jpwdkblog.github.io/blog/2025/09/30/umdf_remote_debug_part1/">Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 1 - ドライバーのビルドとインストール)</a><br>  <a href="https://jpwdkblog.github.io/blog/2025/10/01/umdf_remote_debug_part2/">Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 2 - デバッガーの接続とデバッグ)</a>  </p>
 <br>
   
 
-<h3 id="ドライバーの初期化からデバッグを開始する"><a href="#ドライバーの初期化からデバッグを開始する" class="headerlink" title="ドライバーの初期化からデバッグを開始する"></a>ドライバーの初期化からデバッグを開始する</h3><p>パート 1 と 2 では、既にロードされているドライバーのホスト プロセス (WUDFHost.exe) に対してデバッガーをアタッチしました。<br>しかしこの方法では、ドライバーの初期化処理である <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/ddi/wdm/nc-wdm-driver_initialize"><code>DriverEntry</code></a> や <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/ddi/wdfdriver/nc-wdfdriver-evt_wdf_driver_device_add"><code>EvtDriverDeviceAdd</code></a> コールバック ルーチン内の処理中にデバッガーをアタッチすることができず、デバッグを行うことができません。次の手順では、この問題を解決するための設定とリモート デバッグを開始する方法を説明します。  </p>
+<h3 id="ドライバーの初期化からデバッグを開始する" data-numbered-heading><a href="#ドライバーの初期化からデバッグを開始する" class="headerlink" title="ドライバーの初期化からデバッグを開始する"></a><span class="heading-number">2.</span> ドライバーの初期化からデバッグを開始する</h3><p>パート 1 と 2 では、既にロードされているドライバーのホスト プロセス (WUDFHost.exe) に対してデバッガーをアタッチしました。<br>しかしこの方法では、ドライバーの初期化処理である <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/ddi/wdm/nc-wdm-driver_initialize"><code>DriverEntry</code></a> や <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/ddi/wdfdriver/nc-wdfdriver-evt_wdf_driver_device_add"><code>EvtDriverDeviceAdd</code></a> コールバック ルーチン内の処理中にデバッガーをアタッチすることができず、デバッグを行うことができません。次の手順では、この問題を解決するための設定とリモート デバッグを開始する方法を説明します。  </p>
 <ol>
 <li>ターゲット PC 上で、レジストリ エディタ (regedit.exe) を起動します。起動後、次のレジストリを設定します。  <table>
 <thead>
@@ -217,7 +217,7 @@
 <br>  
 
 
-<h3 id="まとめ"><a href="#まとめ" class="headerlink" title="まとめ"></a>まとめ</h3><p>手順にまとめると複雑な作業に見えますが、一連の操作に慣れてしまえば、簡単な操作でデバッグ作業を行うことができます。<br>デバッガーを接続して、コードの実行状況を正しく把握することで、推測ベースのトライ &amp; エラーによる問題解決よりも、確実な調査を行えます。リモートによるデバッガー接続を行うメリットの一つとして、ターゲット PC 上でストレステストやランダムなテストを実行する長時間の試験においても、開発環境側には大きな影響を受けないという利点があります。<br>さらに、Visual Studio を使ってプロセスにアタッチすることで、Visual Studio の <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/visualstudio/profiling/profiling-feature-tour?view=vs-2022&pivots=programming-language-cpp#measure-performance-while-debugging">診断ツール</a> も利用することができます。診断ツールでは、CPU、メモリの使用状況を視覚的に確認でき、メモリリークの調査も行うことができます。  </p>
+<h3 id="まとめ" data-numbered-heading><a href="#まとめ" class="headerlink" title="まとめ"></a><span class="heading-number">3.</span> まとめ</h3><p>手順にまとめると複雑な作業に見えますが、一連の操作に慣れてしまえば、簡単な操作でデバッグ作業を行うことができます。<br>デバッガーを接続して、コードの実行状況を正しく把握することで、推測ベースのトライ &amp; エラーによる問題解決よりも、確実な調査を行えます。リモートによるデバッガー接続を行うメリットの一つとして、ターゲット PC 上でストレステストやランダムなテストを実行する長時間の試験においても、開発環境側には大きな影響を受けないという利点があります。<br>さらに、Visual Studio を使ってプロセスにアタッチすることで、Visual Studio の <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/visualstudio/profiling/profiling-feature-tour?view=vs-2022&pivots=programming-language-cpp#measure-performance-while-debugging">診断ツール</a> も利用することができます。診断ツールでは、CPU、メモリの使用状況を視覚的に確認でき、メモリリークの調査も行うことができます。  </p>
 <br>    
 <br>  
   

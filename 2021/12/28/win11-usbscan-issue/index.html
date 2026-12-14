@@ -146,12 +146,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、Windows 11 に USB スキャナーを接続した問題について説明します。</p>
+      <p>この記事では、Windows 11 に USB スキャナーを接続した問題について説明します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h3 id="概要"><a href="#概要" class="headerlink" title="概要"></a>概要</h3><p>現在、Windows 11 において、次のような操作を行うと USB スキャナーのドライバーのロードに失敗して、スキャナーが正しく動作しない問題があることを確認しています。</p>
+<h3 id="概要" data-numbered-heading><a href="#概要" class="headerlink" title="概要"></a><span class="heading-number">1.</span> 概要</h3><p>現在、Windows 11 において、次のような操作を行うと USB スキャナーのドライバーのロードに失敗して、スキャナーが正しく動作しない問題があることを確認しています。</p>
 <p>(1) Windows が起動している状態で USB スキャナーを接続します。</p>
 <p>(2) スキャナーと PC が接続されている USB ケーブルを抜く、またはスキャナーの電源をオフにします。</p>
 <p>(3) Windows を再起動します。</p>
@@ -161,12 +161,12 @@
 
 
 <hr>
-<h3 id="状況"><a href="#状況" class="headerlink" title="状況"></a>状況</h3><p>この現象については Windows 11 の不具合であり 2022&#x2F;9&#x2F;20 に公開された更新プログラム KB5017383 (OS Build 22000.1042) 以降で修正されました。  </p>
+<h3 id="状況" data-numbered-heading><a href="#状況" class="headerlink" title="状況"></a><span class="heading-number">2.</span> 状況</h3><p>この現象については Windows 11 の不具合であり 2022&#x2F;9&#x2F;20 に公開された更新プログラム KB5017383 (OS Build 22000.1042) 以降で修正されました。  </p>
 <p>September 20, 2022—KB5017383 (OS Build 22000.1042) Preview<br><a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/topic/september-20-2022-kb5017383-os-build-22000-1042-preview-62753265-68e9-45d2-adcb-f996bf3ad393">https://support.microsoft.com/en-us/topic/september-20-2022-kb5017383-os-build-22000-1042-preview-62753265-68e9-45d2-adcb-f996bf3ad393</a></p>
 <br>
 
 <hr>
-<h3 id="開発者向け詳細情報"><a href="#開発者向け詳細情報" class="headerlink" title="開発者向け詳細情報"></a>開発者向け詳細情報</h3><p>この現象による問題かどうかについては c:\windows\debug\WIA\wiatrace.log を参照することで、判断することができます。<br>Windows 11 において、ドライバーをインストールしているにもかかわらず、概要に記載のようなエラーが表示される場合、WIA Trace Log に次のようなログが出力されていないかご確認ください。USDWrapper::LoadDriver のエラーコードとして <code>hr = 0x80070057</code> が記録されている場合、この現象に該当していると考えられます。   </p>
+<h3 id="開発者向け詳細情報" data-numbered-heading><a href="#開発者向け詳細情報" class="headerlink" title="開発者向け詳細情報"></a><span class="heading-number">3.</span> 開発者向け詳細情報</h3><p>この現象による問題かどうかについては c:\windows\debug\WIA\wiatrace.log を参照することで、判断することができます。<br>Windows 11 において、ドライバーをインストールしているにもかかわらず、概要に記載のようなエラーが表示される場合、WIA Trace Log に次のようなログが出力されていないかご確認ください。USDWrapper::LoadDriver のエラーコードとして <code>hr = 0x80070057</code> が記録されている場合、この現象に該当していると考えられます。   </p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">WIA: xxxx.yyy zzz 0 0 [wiaservc.dll] ERROR: USDWrapper::LoadDriver, We encountered an error attempting to load driver for (YourScannerName), error (0x80070057)</span><br><span class="line">WIA: xxxx.yyy zzz 0 0 [wiaservc.dll] ERROR: DeviceListManager::ProcessDeviceArrival, The driver for device (YourScannerName) failed to load (hr = 0x80070057)</span><br></pre></td></tr></table></figure>
 
 

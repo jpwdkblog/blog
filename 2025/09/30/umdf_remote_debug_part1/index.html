@@ -154,18 +154,18 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。</p>
+      <p>この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。</p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h3 id="事前準備"><a href="#事前準備" class="headerlink" title="事前準備"></a>事前準備</h3><ol>
+<h3 id="事前準備" data-numbered-heading><a href="#事前準備" class="headerlink" title="事前準備"></a><span class="heading-number">1.</span> 事前準備</h3><ol>
 <li>ドライバーをビルド・デバッグを行う開発環境の PC とドライバーを実行しテストを行うターゲット PC をそれぞれ 1 台ずつ計 2 台の PC あるいは仮想マシンを用意します。  </li>
 <li>開発環境には Visual Studio、Windows Driver Kit (WDK) をインストールし、Windows Driver Kit サンプルを事前にダウンロードしておきます。WDK のインストールと、サンプルのダウンロードは次のリンクをご参照ください。<br>  <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk">Download the Windows Driver Kit (WDK)</a><br>  <a target="_blank" rel="noopener" href="https://github.com/Microsoft/Windows-driver-samples">GitHub - Windows-driver-samples</a>  </li>
 <li>ターゲット PC に Remote Tools for Visual Studio をインストールします。<br>  <a target="_blank" rel="noopener" href="https://visualstudio.microsoft.com/downloads/?cid=learn-onpage-download-cta#remote-tools-for-visual-studio-2022">Download and Install the remote tools</a>  </li>
 <li>ターゲット PC でテスト署名を有効化します。必要に応じて事前にセキュア ブートを BIOS で無効化します。テスト署名の有効化は、ドキュメント “<a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/install/the-testsigning-boot-configuration-option">テスト署名されたドライバーの読み込みを有効にする</a>“ にあるように、管理者権限で起動したコマンド プロンプトで bcdedit.exe を次のように呼び出します。<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Bcdedit.exe -<span class="built_in">set</span> TESTSIGNING ON</span><br></pre></td></tr></table></figure></li>
 </ol>
-<h3 id="User-Mode-Driver-について"><a href="#User-Mode-Driver-について" class="headerlink" title="User Mode Driver について"></a>User Mode Driver について</h3><p>事前準備が完了したらサンプル ドライバーのビルドを行います。この記事では User Mode Driver を対象としておりますが、User Mode Driver と言っても様々な種類があります。<br>例えば次のような種類のドライバーがあります。</p>
+<h3 id="User-Mode-Driver-について" data-numbered-heading><a href="#User-Mode-Driver-について" class="headerlink" title="User Mode Driver について"></a><span class="heading-number">2.</span> User Mode Driver について</h3><p>事前準備が完了したらサンプル ドライバーのビルドを行います。この記事では User Mode Driver を対象としておりますが、User Mode Driver と言っても様々な種類があります。<br>例えば次のような種類のドライバーがあります。</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gnss/">GPS &#x2F; GNSS (Global Navigation Satellite System GNSS) driver</a></li>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gpio/">GPIO peripheral device driver</a></li>
@@ -178,7 +178,7 @@
 </blockquote>
 </li>
 </ul>
-<h3 id="サンプル-ドライバーのビルド"><a href="#サンプル-ドライバーのビルド" class="headerlink" title="サンプル ドライバーのビルド"></a>サンプル ドライバーのビルド</h3><p>この記事では Generic なサンプルとして提供されている Toaster サンプルを使用します。Toaster サンプルは KMDF 版と UMDF 版の2種類がありますが UMDF 版は <a target="_blank" rel="noopener" href="https://github.com/microsoft/Windows-driver-samples/tree/main/general/toaster/umdf2">Windows-driver-samples&#x2F;general&#x2F;toaster&#x2F;umdf2</a> にあります。</p>
+<h3 id="サンプル-ドライバーのビルド" data-numbered-heading><a href="#サンプル-ドライバーのビルド" class="headerlink" title="サンプル ドライバーのビルド"></a><span class="heading-number">3.</span> サンプル ドライバーのビルド</h3><p>この記事では Generic なサンプルとして提供されている Toaster サンプルを使用します。Toaster サンプルは KMDF 版と UMDF 版の2種類がありますが UMDF 版は <a target="_blank" rel="noopener" href="https://github.com/microsoft/Windows-driver-samples/tree/main/general/toaster/umdf2">Windows-driver-samples&#x2F;general&#x2F;toaster&#x2F;umdf2</a> にあります。</p>
 <ol>
 <li>開発環境 PC の Visual Studio で Windows-driver-samples\general\toaster\umdf2\umdf2toaster.sln を開きます</li>
 <li><strong>[Solution Explorer]</strong> を見ると、そのソリューション内には Exe, Filter, Func, Package というプロジェクトがありますが、ひとまず Solution 部分をクリックします。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/solutionexplr.png" align="left" border="1"><br clear="left"></li>
@@ -186,7 +186,7 @@
 <li><strong>[ビルド]</strong> メニューから <strong>[ソリューションのリビルド]</strong> を選びビルドします。</li>
 <li>ビルドが正常に終わると、その結果として x64 Debug の場合、次のような出力ファイルが得られます。<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">umdf2</span><br><span class="line">└─x64</span><br><span class="line">  └─Debug</span><br><span class="line">    ├─package.cer</span><br><span class="line">    └─package</span><br><span class="line">      ├─filterum.dll</span><br><span class="line">      ├─filterum.inf</span><br><span class="line">      ├─wdfsimpleum.dll</span><br><span class="line">      ├─wdfsimpleum.inf</span><br><span class="line">      └─wudf.cat</span><br></pre></td></tr></table></figure></li>
 </ol>
-<h3 id="ドライバーのインストール"><a href="#ドライバーのインストール" class="headerlink" title="ドライバーのインストール"></a>ドライバーのインストール</h3><p>ドライバーのインストールにはいくつか方法がありますが、今回はドライバー パッケージを手動でターゲット PC にコピーして、デバイス マネージャーを使ってインストールします。  </p>
+<h3 id="ドライバーのインストール" data-numbered-heading><a href="#ドライバーのインストール" class="headerlink" title="ドライバーのインストール"></a><span class="heading-number">4.</span> ドライバーのインストール</h3><p>ドライバーのインストールにはいくつか方法がありますが、今回はドライバー パッケージを手動でターゲット PC にコピーして、デバイス マネージャーを使ってインストールします。  </p>
 <ol>
 <li><p>前の手順の 5 の <code>Debug</code> フォルダーをターゲット PC の任意のフォルダーにコピーします。  </p>
 </li>
@@ -261,7 +261,7 @@
 </code></pre>
 </li>
 </ol>
-<h3 id="まとめ"><a href="#まとめ" class="headerlink" title="まとめ"></a>まとめ</h3><p>以上でドライバーのインストールまで完了です。<br>今回ドライバーのインストールは、デバイス マネージャーから手動でインスールしましたが、実際のドライバーはデバイスの接続に応じたプラグアンドプレイによるインストールになることが想定されます。なお、今回のインストールでは <code>ROOT\Unknown\0000</code> というデバイス インスタンスを作成して、ドライバーを割り当てているため、物理的なデバイスは存在していません。USB などのプラグアンドプレイのシナリオでは、バス ドライバーが <code>USB\VID_xxxx&amp;PID_yyyy\*</code> のようなデバイス インスタンスを生成し、ドライバーがインストールされます。  </p>
+<h3 id="まとめ" data-numbered-heading><a href="#まとめ" class="headerlink" title="まとめ"></a><span class="heading-number">5.</span> まとめ</h3><p>以上でドライバーのインストールまで完了です。<br>今回ドライバーのインストールは、デバイス マネージャーから手動でインスールしましたが、実際のドライバーはデバイスの接続に応じたプラグアンドプレイによるインストールになることが想定されます。なお、今回のインストールでは <code>ROOT\Unknown\0000</code> というデバイス インスタンスを作成して、ドライバーを割り当てているため、物理的なデバイスは存在していません。USB などのプラグアンドプレイのシナリオでは、バス ドライバーが <code>USB\VID_xxxx&amp;PID_yyyy\*</code> のようなデバイス インスタンスを生成し、ドライバーがインストールされます。  </p>
 <p>次回の記事では、実際にリモートでデバッガーを接続してアプリケーションからドライバーを呼び出した時の様子を開発環境上の PC で動作する Visual Studio でデバッグする作業を行います。</p>
 <hr>
 <p><code>変更履歴</code><br><code>2025/09/30 created by riwaida</code></p>
