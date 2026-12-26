@@ -27,23 +27,23 @@
 <meta property="og:site_name" content="Japan WDK Support Blog">
 <meta property="og:description" content="この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/launchremotedebugger.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/pid.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/remoteconn.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/attach.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/modules.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/toastapp.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/codegen.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/setbp.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/breakin.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/launchremotedebugger.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/pid.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/remoteconn.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/attach.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/modules.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/toastapp.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/codegen.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/setbp.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/breakin.png">
 <meta property="article:published_time" content="2025-09-30T15:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:14:21.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.490Z">
 <meta property="article:author" content="jpwdkblog">
 <meta property="article:tag" content="Debug">
 <meta property="article:tag" content="UMDF">
 <meta property="article:tag" content="Visual Studio">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/launchremotedebugger.png">
+<meta name="twitter:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/launchremotedebugger.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -167,7 +167,7 @@
 <h3 id="事前準備" data-numbered-heading><a href="#事前準備" class="headerlink" title="事前準備"></a><span class="heading-number">1.</span> 事前準備</h3><p>以下のパート 1 が完了していること。<br>  <a href="https://jpwdkblog.github.io/blog/2025/09/30/umdf_remote_debug_part1/">Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 1 - ドライバーのビルドとインストール)</a><br><br></p>
 <h3 id="デバッガーの接続" data-numbered-heading><a href="#デバッガーの接続" class="headerlink" title="デバッガーの接続"></a><span class="heading-number">2.</span> デバッガーの接続</h3><p>次の手順を実施して、開発環境の PC から ターゲット PC 上のプロセスに対して、デバッガーをアタッチして、デバッグ可能な状態にします。  </p>
 <ol>
-<li><p>ターゲット PC 上にインストールした Remote Tools for Visual Studio の Remote Debugger を <strong>[管理者として実行]</strong> で起動します。初回起動の場合、ファイアウォールの設定が表示されますが、すべて既定の状態で起動します。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/launchremotedebugger.png" width="30%" align="left" border="1"><br clear="left">  </p>
+<li><p>ターゲット PC 上にインストールした Remote Tools for Visual Studio の Remote Debugger を <strong>[管理者として実行]</strong> で起動します。初回起動の場合、ファイアウォールの設定が表示されますが、すべて既定の状態で起動します。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/launchremotedebugger.png" width="30%" align="left" border="1"><br clear="left">  </p>
 </li>
 <li><p><strong>[ツール]</strong> メニューから <strong>[オプション]</strong> を選択して、認証の設定を行います。今回は簡略化のため認証なしの設定 (以下) で行います。  </p>
 <table>
@@ -197,17 +197,17 @@
 </li>
 <li><p>ターゲット PC 上で <strong>[ターミナル (管理者)]</strong> を起動 (あるいはコマンド プロンプトを管理者として実行) して、次のコマンドを入力します。Visual Studio からデバッガーをアタッチするプロセス ID を確認します。  </p>
 <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tasklist /m wdfsimpleum.dll</span><br></pre></td></tr></table></figure>
-<p><img src="https://jpwdkblog.github.io/images/umdfremodedbg/pid.png" width="50%" align="left" border="1"><br clear="left">    </p>
+<p><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/pid.png" width="50%" align="left" border="1"><br clear="left">    </p>
 </li>
 <li><p>開発環境の PC の Visual Studio で <strong>[デバッグ]</strong> &gt; <strong>[プロセスにアタッチ]</strong> を選択し (または Ctrl+Alt+P キーを押し)、**[プロセスにアタッチ]** ダイアログ ボックスを開きます。  </p>
 </li>
-<li><p><strong>[接続の種類]</strong> を <strong>[リモート (Windows - 認証なし)]</strong> に設定し、**[検索]** ボタンをクリックします。**[リモート接続]** ダイアログ ボックスを開きます。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/remoteconn.png" width="50%" align="left" border="1"><br clear="left">  </p>
+<li><p><strong>[接続の種類]</strong> を <strong>[リモート (Windows - 認証なし)]</strong> に設定し、**[検索]** ボタンをクリックします。**[リモート接続]** ダイアログ ボックスを開きます。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/remoteconn.png" width="50%" align="left" border="1"><br clear="left">  </p>
 </li>
 <li><p>手順 2 で設定したターゲット PC が自動で検出されるため <strong>[選択]</strong> ボタンをクリックして、ダイアログを閉じます。  </p>
 </li>
-<li><p><strong>[プロセスにアタッチ]</strong> ダイアログ ボックスに戻り、ターゲット PC 内のプロセス一覧が表示されるため、Ctrl+E キーを押してフィルターのボックスに手順 3 で確認した、デバッグ対象のプロセス ID を入力します。<code>WUDFHost.exe</code> を選択して、**[アタッチする]** をクリックします。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/attach.png" width="50%" align="left" border="1"><br clear="left">  </p>
+<li><p><strong>[プロセスにアタッチ]</strong> ダイアログ ボックスに戻り、ターゲット PC 内のプロセス一覧が表示されるため、Ctrl+E キーを押してフィルターのボックスに手順 3 で確認した、デバッグ対象のプロセス ID を入力します。<code>WUDFHost.exe</code> を選択して、**[アタッチする]** をクリックします。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/attach.png" width="50%" align="left" border="1"><br clear="left">  </p>
 </li>
-<li><p>Visual Studio のメニューから [デバッグ] &gt; [ウィンドウ] &gt; [モジュール] の順にクリックして、UMDF ドライバーのシンボルがロードされていることを確認します。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/modules.png" width="50%" align="left" border="1"><br clear="left"></p>
+<li><p>Visual Studio のメニューから [デバッグ] &gt; [ウィンドウ] &gt; [モジュール] の順にクリックして、UMDF ドライバーのシンボルがロードされていることを確認します。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/modules.png" width="50%" align="left" border="1"><br clear="left"></p>
 </li>
 </ol>
 <br>  
@@ -217,7 +217,7 @@
 
 <h3 id="ソースコード-レベル-デバッグの実施" data-numbered-heading><a href="#ソースコード-レベル-デバッグの実施" class="headerlink" title="ソースコード レベル デバッグの実施"></a><span class="heading-number">3.</span> ソースコード レベル デバッグの実施</h3><p>現在、ドライバー <em>wdfsimpleum.dll</em> はロードされているだけの状況であり、初期化処理以外は、この段階では特に処理を実行していません。そのためドライバーを呼び出すアプリケーションを実行して、ドライバー コードを実行します。<br>次の手順で、ドライバー コードが実行されたタイミングをデバッガーで捕捉します。  </p>
 <ol>
-<li><p>ドライバーに対して <code>ReadFile</code> と <code>DeviceIoControl</code> を呼び出すアプリケーション <em>toast.exe</em> がサンプルには用意されているため、そのアプリケーションを利用します。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/toastapp.png" width="30%" align="left" border="1"><br clear="left">   </p>
+<li><p>ドライバーに対して <code>ReadFile</code> と <code>DeviceIoControl</code> を呼び出すアプリケーション <em>toast.exe</em> がサンプルには用意されているため、そのアプリケーションを利用します。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/toastapp.png" width="30%" align="left" border="1"><br clear="left">   </p>
 <p>以下はドライバーの ReadFile を呼び出しているコード部分の抜粋です。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">//</span><br><span class="line">// Read/Write to the toaster device.</span><br><span class="line">//</span><br><span class="line"></span><br><span class="line">printf(&quot;\nPress &#x27;q&#x27; to exit, any other key to read...\n&quot;);</span><br><span class="line">fflush(stdin);</span><br><span class="line">ch = _getche();</span><br><span class="line"></span><br><span class="line">while(tolower(ch) != &#x27;q&#x27; )</span><br><span class="line">&#123;</span><br><span class="line"></span><br><span class="line">    if(!ReadFile(file, buffer, sizeof(buffer), &amp;bytes, NULL))</span><br><span class="line">    &#123;</span><br><span class="line">        printf(&quot;Error in ReadFile: %x&quot;, GetLastError());</span><br><span class="line">        break;</span><br><span class="line">    &#125;</span><br><span class="line">    printf(&quot;Read Successful\n&quot;);</span><br><span class="line">    ch = _getche();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">free (deviceInterfaceDetailData);</span><br><span class="line">CloseHandle(file);</span><br><span class="line">return 0;</span><br></pre></td></tr></table></figure>
 
@@ -228,12 +228,12 @@
 <li><p>ターゲット PC 上の管理者権限で実行されているコマンドプロンプトにて <em>toast.exe</em> を実行します。次のような出力が得られればデバイスのオープンができています。  </p>
 <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">c:\<span class="title">temp</span>&gt;<span class="title">toast.exe</span></span></span><br><span class="line"><span class="function"><span class="title">Instance</span> <span class="title">ID</span> : <span class="title">ROOT</span>\<span class="title">UNKNOWN</span>\0000</span></span><br><span class="line"><span class="function"><span class="title">Description</span> : <span class="title">Sample</span> <span class="title">UMDF</span> <span class="title">Toaster</span> <span class="title">Driver</span> - <span class="title">simple</span></span></span><br><span class="line"><span class="function"><span class="title">FriendlyName</span>:</span></span><br><span class="line"><span class="function"></span></span><br><span class="line"><span class="function"></span></span><br><span class="line"><span class="function"><span class="title">List</span> <span class="title">of</span> <span class="title">Toaster</span> <span class="title">Device</span> <span class="title">Interfaces</span></span></span><br><span class="line"><span class="function">---------------------------------</span></span><br><span class="line"><span class="function">1) \\?\<span class="title">root</span>#<span class="title">unknown</span>#0000#&#123;781<span class="title">ef630</span>-72<span class="title">b2</span>-11<span class="title">d2</span>-<span class="title">b852</span>-00<span class="title">c04fad5171</span>&#125;</span></span><br><span class="line"><span class="function"></span></span><br><span class="line"><span class="function"><span class="title">Opening</span> <span class="title">the</span> <span class="title">last</span> <span class="title">interface</span>:</span></span><br><span class="line"><span class="function">\\?\<span class="title">root</span>#<span class="title">unknown</span>#0000#&#123;781<span class="title">ef630</span>-72<span class="title">b2</span>-11<span class="title">d2</span>-<span class="title">b852</span>-00<span class="title">c04fad5171</span>&#125;</span></span><br><span class="line"><span class="function"></span></span><br><span class="line"><span class="function"><span class="title">Press</span> &#x27;<span class="title">q</span>&#x27; <span class="title">to</span> <span class="title">exit</span>, <span class="title">any</span> <span class="title">other</span> <span class="title">key</span> <span class="title">to</span> <span class="title">read</span>...</span></span><br></pre></td></tr></table></figure>
 <blockquote>
-<p>[!NOTE]<br><em>toast.exe</em> の実行時 VCRUNTRIME140.dll が見つからないといったエラーが出る場合は、プロジェクトのプロパティでランタイム ライブラリの設定を <code>/MT</code> あるいは <code>/MTd</code> にしてビルドすることで回避できます。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/codegen.png" width="50%" align="left" border="1"><br clear="left"><br>関連ドキュメント: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/cpp/build/reference/md-mt-ld-use-run-time-library?view=msvc-170">&#x2F;MD、&#x2F;MT、&#x2F;LD (ランタイム ライブラリを使用)</a></p>
+<p>[!NOTE]<br><em>toast.exe</em> の実行時 VCRUNTRIME140.dll が見つからないといったエラーが出る場合は、プロジェクトのプロパティでランタイム ライブラリの設定を <code>/MT</code> あるいは <code>/MTd</code> にしてビルドすることで回避できます。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/codegen.png" width="50%" align="left" border="1"><br clear="left"><br>関連ドキュメント: <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/cpp/build/reference/md-mt-ld-use-run-time-library?view=msvc-170">&#x2F;MD、&#x2F;MT、&#x2F;LD (ランタイム ライブラリを使用)</a></p>
 </blockquote>
 </li>
-<li><p>開発環境の Visual Studio で <em>Func\Simple\Source Files\toast.c</em> を開き、<code>ToasterEvtIoRead</code> 関数の先頭にブレークポイントをセットします。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/setbp.png" width="50%" align="left" border="1"><br clear="left">  </p>
+<li><p>開発環境の Visual Studio で <em>Func\Simple\Source Files\toast.c</em> を開き、<code>ToasterEvtIoRead</code> 関数の先頭にブレークポイントをセットします。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/setbp.png" width="50%" align="left" border="1"><br clear="left">  </p>
 </li>
-<li><p>ターゲット PC の <em>toast.exe</em> を実行したコンソール画面に戻り、’q’ キー以外の任意のキーを押下します。すると、開発環境の Visual Studio 側で <code>ToasterEvtIoRead</code> 関数でブレークインして、実行が停止します。<br>そして、デバッグしたいコードまで F10 キーなどを押下することでステップ実行することができます。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/breakin.png" width="50%" align="left" border="1"><br clear="left"></p>
+<li><p>ターゲット PC の <em>toast.exe</em> を実行したコンソール画面に戻り、’q’ キー以外の任意のキーを押下します。すると、開発環境の Visual Studio 側で <code>ToasterEvtIoRead</code> 関数でブレークインして、実行が停止します。<br>そして、デバッグしたいコードまで F10 キーなどを押下することでステップ実行することができます。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/breakin.png" width="50%" align="left" border="1"><br clear="left"></p>
 </li>
 </ol>
 <h3 id="まとめ" data-numbered-heading><a href="#まとめ" class="headerlink" title="まとめ"></a><span class="heading-number">4.</span> まとめ</h3><p>以上、パート 2 ではリモートデバッガーを接続して、任意のタイミングで実行されるコードのデバッグを行えることまでを確認しました。  </p>
@@ -258,8 +258,8 @@
 	
 		<div class="art-item-footer">
 				
-					<span class="art-item-left"><i class="icon icon-chevron-thin-left"></i>prev：<a href="/blog/2025/10/02/w11_24h2_icmprofile_issue/" rel="prev"  title="Windows 11 24H2 の WIA ドライバーのインストールにおいて ICM Profile が適用されない">
-						Windows 11 24H2 の WIA ドライバーのインストールにおいて ICM Profile が適用されない 
+					<span class="art-item-left"><i class="icon icon-chevron-thin-left"></i>prev：<a href="/blog/2025/10/02/umdf_remote_debug_part3/" rel="prev"  title="Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 3 - ドライバーロード時のデバッガー アタッチ)">
+						Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 3 - ドライバーロード時のデバッガー アタッチ) 
 					</a></span>
 				
 				

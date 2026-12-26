@@ -27,19 +27,19 @@
 <meta property="og:site_name" content="Japan WDK Support Blog">
 <meta property="og:description" content="この記事では、Visual Studio と Remote Tools for Visual Studio を使用した User Mode Driver のリモート デバッグ方法について説明します。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/solutionexplr.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/targetplat.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/installcert.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/installcomp.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/devmgr.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/solutionexplr.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/targetplat.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/installcert.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/installcomp.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/devmgr.png">
 <meta property="article:published_time" content="2025-09-29T15:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:14:21.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.489Z">
 <meta property="article:author" content="jpwdkblog">
 <meta property="article:tag" content="Debug">
 <meta property="article:tag" content="UMDF">
 <meta property="article:tag" content="Visual Studio">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpwdkblog.github.io/images/umdfremodedbg/solutionexplr.png">
+<meta name="twitter:image" content="https://jpwdkblog.github.io/blog/images/umdfremodedbg/solutionexplr.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -182,8 +182,8 @@
 <h3 id="サンプル-ドライバーのビルド" data-numbered-heading><a href="#サンプル-ドライバーのビルド" class="headerlink" title="サンプル ドライバーのビルド"></a><span class="heading-number">3.</span> サンプル ドライバーのビルド</h3><p>この記事では Generic なサンプルとして提供されている Toaster サンプルを使用します。Toaster サンプルは KMDF 版と UMDF 版の2種類がありますが UMDF 版は <a target="_blank" rel="noopener" href="https://github.com/microsoft/Windows-driver-samples/tree/main/general/toaster/umdf2">Windows-driver-samples&#x2F;general&#x2F;toaster&#x2F;umdf2</a> にあります。</p>
 <ol>
 <li>開発環境 PC の Visual Studio で Windows-driver-samples\general\toaster\umdf2\umdf2toaster.sln を開きます</li>
-<li><strong>[Solution Explorer]</strong> を見ると、そのソリューション内には Exe, Filter, Func, Package というプロジェクトがありますが、ひとまず Solution 部分をクリックします。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/solutionexplr.png" align="left" border="1"><br clear="left"></li>
-<li>続いて、ビルド対象を選びます。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/targetplat.png" align="left" border="1"><br clear="left"></li>
+<li><strong>[Solution Explorer]</strong> を見ると、そのソリューション内には Exe, Filter, Func, Package というプロジェクトがありますが、ひとまず Solution 部分をクリックします。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/solutionexplr.png" align="left" border="1"><br clear="left"></li>
+<li>続いて、ビルド対象を選びます。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/targetplat.png" align="left" border="1"><br clear="left"></li>
 <li><strong>[ビルド]</strong> メニューから <strong>[ソリューションのリビルド]</strong> を選びビルドします。</li>
 <li>ビルドが正常に終わると、その結果として x64 Debug の場合、次のような出力ファイルが得られます。<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">umdf2</span><br><span class="line">└─x64</span><br><span class="line">  └─Debug</span><br><span class="line">    ├─package.cer</span><br><span class="line">    └─package</span><br><span class="line">      ├─filterum.dll</span><br><span class="line">      ├─filterum.inf</span><br><span class="line">      ├─wdfsimpleum.dll</span><br><span class="line">      ├─wdfsimpleum.inf</span><br><span class="line">      └─wudf.cat</span><br></pre></td></tr></table></figure></li>
 </ol>
@@ -191,7 +191,7 @@
 <ol>
 <li><p>前の手順の 5 の <code>Debug</code> フォルダーをターゲット PC の任意のフォルダーにコピーします。  </p>
 </li>
-<li><p>ターゲット PC 上でコピー先フォルダー内にある <code>package.cer</code> を右クリックして <strong>[証明書のインストール]</strong> をクリックします。<br><img src="https://jpwdkblog.github.io/images/umdfremodedbg/installcert.png" align="left" border="1"><br clear="left"></p>
+<li><p>ターゲット PC 上でコピー先フォルダー内にある <code>package.cer</code> を右クリックして <strong>[証明書のインストール]</strong> をクリックします。<br><img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/installcert.png" align="left" border="1"><br clear="left"></p>
 </li>
 <li><p>証明書のインポート ウィザードで次の設定で選び、<strong>完了</strong> をクリックして証明書をインポートします。  </p>
 <table>
@@ -223,9 +223,9 @@
 </li>
 <li><p><strong>[操作]</strong> メニューをクリックして、**[レガシ ハードウェアの追加]** をクリックします。</p>
 </li>
-<li><p><strong>[ハードウェアの追加]</strong> ウィザードで、次の設定を行い、ドライバーとデバイスのインストールを行います。<br>6-1. インストール方法の選択で <strong>[一覧から選択したハードウェアをインストールする (詳細)]</strong> を選び次へ。<br>6-2. <strong>[共通ハードウェアの種類]</strong> で <strong>[すべてのデバイスを表示]</strong> を選び次へ。<br>6-3. <strong>[ディスクを使用]</strong> をクリックして、ドライバー パッケージをコピーしたフォルダーに移動して <code>wdfsimpleum.inf</code> を選び <strong>[開く]</strong> をクリックします。<br>6-4. <code>Sample UMDF Toaster Driver - simple</code> を選び <strong>[次へ]</strong> をクリックし、残りのウィザードを進め完了します。<br>   <img src="https://jpwdkblog.github.io/images/umdfremodedbg/installcomp.png" align="left" border="1"><br clear="left"></p>
+<li><p><strong>[ハードウェアの追加]</strong> ウィザードで、次の設定を行い、ドライバーとデバイスのインストールを行います。<br>6-1. インストール方法の選択で <strong>[一覧から選択したハードウェアをインストールする (詳細)]</strong> を選び次へ。<br>6-2. <strong>[共通ハードウェアの種類]</strong> で <strong>[すべてのデバイスを表示]</strong> を選び次へ。<br>6-3. <strong>[ディスクを使用]</strong> をクリックして、ドライバー パッケージをコピーしたフォルダーに移動して <code>wdfsimpleum.inf</code> を選び <strong>[開く]</strong> をクリックします。<br>6-4. <code>Sample UMDF Toaster Driver - simple</code> を選び <strong>[次へ]</strong> をクリックし、残りのウィザードを進め完了します。<br>   <img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/installcomp.png" align="left" border="1"><br clear="left"></p>
 </li>
-<li><p>デバイス マネージャーに次のように表示されインストールが完了していることが分かります。<br>   <img src="https://jpwdkblog.github.io/images/umdfremodedbg/devmgr.png" align="left" border="1"><br clear="left"><br>また、スタート メニューから管理者権限でターミナルを起動し、次のコマンドを入力すると UMDF ドライバーがどのプロセスにロードされているのかを確認できます。  </p>
+<li><p>デバイス マネージャーに次のように表示されインストールが完了していることが分かります。<br>   <img src="https://jpwdkblog.github.io/blog/images/umdfremodedbg/devmgr.png" align="left" border="1"><br clear="left"><br>また、スタート メニューから管理者権限でターミナルを起動し、次のコマンドを入力すると UMDF ドライバーがどのプロセスにロードされているのかを確認できます。  </p>
 <figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">PS C:\&gt; tasklist /m wdfsimpleum.dll</span><br><span class="line"></span><br><span class="line">Image Name                     PID Modules</span><br><span class="line">========================= ======== ============================================</span><br><span class="line">WUDFHost.exe                 <span class="number">12412</span> wdfsimpleum.dll</span><br></pre></td></tr></table></figure></li>
 <li><p>ドライバーのインストール ログを確認する場合は C:\Windows\INF\setupapi.dev.log を参照します。ログの見方などについては <a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/windows-hardware/drivers/install/setupapi-text-logs">SetupAPI テキスト ログ</a> をご参照下さい。<br>以下は実際に Toaster UMDF ドライバーをインストールした時のログの抜粋です。  </p>
 <pre><code class="setupapi.dev.log">&gt;&gt;&gt; [Device Install (DiInstallDevice) - ROOT\UNKNOWN\0000]

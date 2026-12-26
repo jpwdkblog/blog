@@ -8,8 +8,8 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2026/02/05/wfp_calloutr_driver_part1/</loc>
-        <lastmod>2026-12-25T07:36:36.770Z</lastmod>
+        <loc>https://jpwdkblog.github.io/blog/2020/07/29/winpe-kernel-debug-via-network/</loc>
+        <lastmod>2026-12-26T13:03:01.495Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
 
@@ -17,7 +17,103 @@
 
     <url>
         <loc>https://jpwdkblog.github.io/blog/2026/04/02/wfp_calloutr_driver_part2/</loc>
-        <lastmod>2026-12-14T07:18:59.301Z</lastmod>
+        <lastmod>2026-12-26T13:03:01.494Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2026/01/09/virtualprinter-z-order-issue/</loc>
+        <lastmod>2026-12-26T13:03:01.492Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2025/10/02/umdf_remote_debug_part3/</loc>
+        <lastmod>2026-12-26T13:03:01.491Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2025/10/01/umdf_remote_debug_part2/</loc>
+        <lastmod>2026-12-26T13:03:01.490Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2025/09/30/umdf_remote_debug_part1/</loc>
+        <lastmod>2026-12-26T13:03:01.489Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2024/08/15/psa-z-order-issue/</loc>
+        <lastmod>2026-12-26T13:03:01.487Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2026/04/08/psa-virtualprinter-checklist/</loc>
+        <lastmod>2026-12-26T13:03:01.486Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2025/07/09/printing-causes-memory-leak/</loc>
+        <lastmod>2026-12-26T13:03:01.485Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2022/03/10/printer-null-port-issue/</loc>
+        <lastmod>2026-12-26T13:03:01.484Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2020/07/29/IOCTL-sample/</loc>
+        <lastmod>2026-12-26T13:03:01.481Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2025/07/10/howto-troubleshoot-hlk-test-fail/</loc>
+        <lastmod>2026-12-26T13:03:01.479Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2021/07/13/HLK-create-project/</loc>
+        <lastmod>2026-12-26T13:03:01.478Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2026/02/05/wfp_calloutr_driver_part1/</loc>
+        <lastmod>2026-12-25T07:36:36.770Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
 
@@ -32,7 +128,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2020/07/29/IOCTL-sample/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2020/01/12/past-blog/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -41,30 +137,6 @@
 
     <url>
         <loc>https://jpwdkblog.github.io/blog/2020/01/01/aobut-jpwdkblog/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/07/10/howto-troubleshoot-hlk-test-fail/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2021/07/13/HLK-create-project/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2020/01/12/past-blog/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -88,63 +160,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2022/03/10/printer-null-port-issue/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/07/09/printing-causes-memory-leak/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/09/30/umdf_remote_debug_part1/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
         <loc>https://jpwdkblog.github.io/blog/2024/08/23/psa-default-value-issue/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/10/01/umdf_remote_debug_part2/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2024/08/15/psa-z-order-issue/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/10/02/umdf_remote_debug_part3/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2026/01/09/virtualprinter-z-order-issue/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -160,23 +176,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2026/04/08/psa-virtualprinter-checklist/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
         <loc>https://jpwdkblog.github.io/blog/2021/12/28/win11-usbscan-issue/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2020/07/29/winpe-kernel-debug-via-network/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>

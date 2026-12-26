@@ -27,14 +27,14 @@
 <meta property="og:site_name" content="Japan WDK Support Blog">
 <meta property="og:description" content="この記事では Print Support App の仮想プリンターで発生する問題について説明します。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/virtualprinter-z-order-issue/repro.png">
-<meta property="og:image" content="https://jpwdkblog.github.io/images/virtualprinter-z-order-issue/taskbar.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/virtualprinter-z-order-issue/repro.png">
+<meta property="og:image" content="https://jpwdkblog.github.io/blog/images/virtualprinter-z-order-issue/taskbar.png">
 <meta property="article:published_time" content="2026-01-08T15:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:14:21.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.492Z">
 <meta property="article:author" content="jpwdkblog">
 <meta property="article:tag" content="printer">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpwdkblog.github.io/images/virtualprinter-z-order-issue/repro.png">
+<meta name="twitter:image" content="https://jpwdkblog.github.io/blog/images/virtualprinter-z-order-issue/repro.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -162,13 +162,13 @@
 <li>32-bit アプリケーションを起動します。(例：%WINDIR%\SysWOW64\msinfo32.exe など)</li>
 <li>仮想プリンターに対して印刷を行います。</li>
 <li>仮想プリンターのワークフロー Job UI ウィンドウが開きます。</li>
-<li>次の青く囲った部分のように、PSA のウィンドウが印刷を行ったアプリ ウィンドウの背後に隠れてしまうことがあります。<br><img src="https://jpwdkblog.github.io/images/virtualprinter-z-order-issue/repro.png" align="left" border="1"><br clear="left"><br>
+<li>次の青く囲った部分のように、PSA のウィンドウが印刷を行ったアプリ ウィンドウの背後に隠れてしまうことがあります。<br><img src="https://jpwdkblog.github.io/blog/images/virtualprinter-z-order-issue/repro.png" align="left" border="1"><br clear="left"><br>
 <br></li>
 </ol>
 <hr>
 <h3 id="原因" data-numbered-heading><a href="#原因" class="headerlink" title="原因"></a><span class="heading-number">3.</span> 原因</h3><p>フォアグラウンド ウィンドウを設定できるプロセスは、システムによって制限されています。制限を解除するためには、AllowSetForegroundWindow 関数などを用いて事前に設定が必要となります。<br>印刷を行うアプリと、ワークフロー Job UI を表示するプログラムは、別プロセスでありこれらの制限を解除する必要がありますが、現状では、特定の条件下においてこの制限を正しく解除できていないため、ワークフロー Job UI が前面に表示されない問題が発生しています。<br><br><br><br></p>
 <hr>
-<h3 id="回避方法" data-numbered-heading><a href="#回避方法" class="headerlink" title="回避方法"></a><span class="heading-number">4.</span> 回避方法</h3><p>この問題に対して PSA 側での実装では、有効な回避方法がありません。<br>そのため、本現象が発生した場合は、アプリの背面に表示されたウィンドウをクリックして、前面に表示して操作を行ってください。あるいは、タスクバーでハイライトされているアイコンをクリックして、ワークフロー Job UI の操作を行ってください。<br><img src="https://jpwdkblog.github.io/images/virtualprinter-z-order-issue/taskbar.png" align="left" border="1"><br clear="left"><br><br><br><br></p>
+<h3 id="回避方法" data-numbered-heading><a href="#回避方法" class="headerlink" title="回避方法"></a><span class="heading-number">4.</span> 回避方法</h3><p>この問題に対して PSA 側での実装では、有効な回避方法がありません。<br>そのため、本現象が発生した場合は、アプリの背面に表示されたウィンドウをクリックして、前面に表示して操作を行ってください。あるいは、タスクバーでハイライトされているアイコンをクリックして、ワークフロー Job UI の操作を行ってください。<br><img src="https://jpwdkblog.github.io/blog/images/virtualprinter-z-order-issue/taskbar.png" align="left" border="1"><br clear="left"><br><br><br><br></p>
 <hr>
 <h3 id="状況" data-numbered-heading><a href="#状況" class="headerlink" title="状況"></a><span class="heading-number">5.</span> 状況</h3><p>この現象についてはマイクロソフトの不具合として認識しており開発部門へ報告済みとなりますが、現時点では修正の予定が決まっておりません。</p>
 <!--OS Bug ID 60581804-->
@@ -193,8 +193,8 @@
 					</a></span>
 				
 				
-					<span class="art-item-right">next：<a href="/blog/2025/10/02/umdf_remote_debug_part3/" rel="next"  title="Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 3 - ドライバーロード時のデバッガー アタッチ)">
-						Visual Studio で User Mode Driver をリモート デバッグする方法 (パート 3 - ドライバーロード時のデバッガー アタッチ)
+					<span class="art-item-right">next：<a href="/blog/2025/10/02/w11_24h2_icmprofile_issue/" rel="next"  title="Windows 11 24H2 の WIA ドライバーのインストールにおいて ICM Profile が適用されない">
+						Windows 11 24H2 の WIA ドライバーのインストールにおいて ICM Profile が適用されない
 					</a><i class="icon icon-chevron-thin-right"></i></span>
 				
 		</div>
