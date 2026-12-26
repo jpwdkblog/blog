@@ -8,6 +8,14 @@
     </url>
 
     <url>
+        <loc>https://jpwdkblog.github.io/blog/2025/10/02/w11_24h2_icmprofile_issue/</loc>
+        <lastmod>2026-12-26T13:18:12.020Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
         <loc>https://jpwdkblog.github.io/blog/2020/07/29/winpe-kernel-debug-via-network/</loc>
         <lastmod>2026-12-26T13:03:01.495Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -128,23 +136,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2020/01/12/past-blog/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
         <loc>https://jpwdkblog.github.io/blog/2020/01/01/aobut-jpwdkblog/</loc>
-        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpwdkblog.github.io/blog/2022/09/20/printer-devmode-issue/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -160,7 +152,7 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2024/08/23/psa-default-value-issue/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2022/09/20/printer-devmode-issue/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -168,7 +160,15 @@
     </url>
 
     <url>
-        <loc>https://jpwdkblog.github.io/blog/2025/10/02/w11_24h2_icmprofile_issue/</loc>
+        <loc>https://jpwdkblog.github.io/blog/2020/01/12/past-blog/</loc>
+        <lastmod>2026-08-05T05:14:21.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpwdkblog.github.io/blog/2024/08/23/psa-default-value-issue/</loc>
         <lastmod>2026-08-05T05:14:21.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
